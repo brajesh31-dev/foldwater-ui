@@ -14,7 +14,12 @@
     ".": "./foldwater-ui.js",
     "./crease-release": "./crease-release/crease-release.js",
     "./ripple-trim": "./ripple-trim/ripple-trim.js",
-    "./wick-gate": "./wick-gate/wick-gate.js"
+    "./wick-gate": "./wick-gate/wick-gate.js",
+    "./deckle-width": "./deckle-width/deckle-width.js",
+    "./register-press": "./register-press/register-press.js",
+    "./size-bath": "./size-bath/size-bath.js",
+    "./ferrule-wind": "./ferrule-wind/ferrule-wind.js",
+    "./glaze-selector": "./glaze-selector/glaze-selector.js"
   },
   "sideEffects": true,
   "engines": {
@@ -29,7 +34,12 @@
     "LICENSE",
     "crease-release/crease-release.js",
     "ripple-trim/ripple-trim.js",
-    "wick-gate/wick-gate.js"
+    "wick-gate/wick-gate.js",
+    "deckle-width/deckle-width.js",
+    "register-press/register-press.js",
+    "size-bath/size-bath.js",
+    "ferrule-wind/ferrule-wind.js",
+    "glaze-selector/glaze-selector.js"
   ],
   "scripts": {
     "test": "node --test tests/contracts.test.mjs",
