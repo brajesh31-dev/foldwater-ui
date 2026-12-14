@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-ripple-trim",
+  "version": "1.0.0",
+  "description": "Shift flow between banks and watch its wake travel.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "ripple-trim"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/ripple-trim/",
+  "exports": {
+    ".": "./ripple-trim.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "ripple-trim.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
