@@ -1,0 +1,9 @@
+# Foldwater UI
+
+Three tactile Web Components made of folded lacquer, diverted water and capillary pigment. Operate each control to see materials respond at different speeds.
+
+- [Crease Release](crease-release/README.md): A folded lacquer hinge opens above a staggered reflected wake.
+- [Ripple Trim](ripple-trim/README.md): Shift flow between banks and watch its wake travel.
+- [Wick Gate](wick-gate/README.md): Lift the flap to drive pigment along paper fibers.
+- [Setup](README.md)
+- [Accessibility](ACCESSIBILITY.md)
