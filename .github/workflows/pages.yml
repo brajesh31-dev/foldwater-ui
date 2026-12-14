@@ -46,7 +46,7 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          for path in '' crease-release/ ripple-trim/ wick-gate/ llms.txt llm.txt; do
+          for path in '' crease-release/ ripple-trim/ wick-gate/ deckle-width/ register-press/ size-bath/ ferrule-wind/ glaze-selector/ llms.txt llm.txt; do
             curl --fail --silent --show-error --location --retry 4 "${PAGE_URL%/}/$path" -o /dev/null
           done
           curl --fail --silent --show-error --location --retry 4 "${PAGE_URL%/}/version.json?sha=$GITHUB_SHA" |
