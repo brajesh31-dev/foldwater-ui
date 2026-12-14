@@ -10,5 +10,10 @@ updates:
       - /crease-release
       - /ripple-trim
       - /wick-gate
+      - /deckle-width
+      - /register-press
+      - /size-bath
+      - /ferrule-wind
+      - /glaze-selector
     schedule:
       interval: weekly
