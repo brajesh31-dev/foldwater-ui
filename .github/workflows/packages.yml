@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           out=$(mktemp -d)
           registry=https://npm.pkg.github.com
-          for path in . ./crease-release ./ripple-trim ./wick-gate; do
+          for path in . ./crease-release ./ripple-trim ./wick-gate ./deckle-width ./register-press ./size-bath ./ferrule-wind ./glaze-selector; do
             meta=$(npm pack "$path" --json --ignore-scripts --pack-destination "$out")
             spec=$(jq -r '.[0].name+"@"+.[0].version' <<<"$meta")
             tarball=$(jq -r '.[0].filename' <<<"$meta")
