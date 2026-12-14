@@ -1,9 +1,14 @@
 # Foldwater UI
 
-Three tactile Web Components made of folded lacquer, diverted water and capillary pigment. Operate each control to see materials respond at different speeds.
+Eight tactile Web Components made of folded lacquer, diverted water and capillary pigment. Operate each control to see materials respond at different speeds.
 
 - [Crease Release](crease-release/README.md): A folded lacquer hinge opens above a staggered reflected wake.
 - [Ripple Trim](ripple-trim/README.md): Shift flow between banks and watch its wake travel.
 - [Wick Gate](wick-gate/README.md): Lift the flap to drive pigment along paper fibers.
+- [Deckle Width](deckle-width/README.md): Adjust the exposed pulp width between 12 and 90 mm; a serrated screen jaw drags wet fibers.
+- [Register Press](register-press/README.md): Move two ink plates along separate axes, then lock them into register.
+- [Size Bath](size-bath/README.md): Pick a paper sizing concentration; amber wash changes height, reflection and apparent pore coverage.
+- [Ferrule Wind](ferrule-wind/README.md): Wind or unwind the spindle one turn at a time and see new thread wrap and travel along it.
+- [Glaze Selector](glaze-selector/README.md): Choose vermilion, copper, jade or ink; smooth pigment changes follow a traversing specular band.
 - [Setup](README.md)
 - [Accessibility](ACCESSIBILITY.md)
