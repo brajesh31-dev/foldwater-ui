@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const temp=mkdtempSync(join(tmpdir(),'foldwater-pack-'));
-const slugs=['crease-release','ripple-trim','wick-gate'];
+const slugs=['crease-release','ripple-trim','wick-gate','deckle-width','register-press','size-bath','ferrule-wind','glaze-selector'];
 const npm=(args,cwd=process.cwd())=>shell('npm',args,{cwd,env:{...process.env,npm_config_cache:join(temp,'cache')},encoding:'utf8',stdio:['ignore','pipe','pipe']});
 try{
   for(const dir of ['.',...slugs]){
