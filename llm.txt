@@ -12,3 +12,7 @@ Eight tactile Web Components made of folded lacquer, diverted water and capillar
 - [Glaze Selector](glaze-selector/README.md): Choose vermilion, copper, jade or ink; smooth pigment changes follow a traversing specular band.
 - [Setup](README.md)
 - [Accessibility](ACCESSIBILITY.md)
+- [Documentation map](docs/README.md)
+- [Component API and events](docs/COMPONENT-API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Verification](docs/VERIFICATION.md)
