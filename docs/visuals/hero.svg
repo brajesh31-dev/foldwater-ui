@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 510" role="img" aria-labelledby="title desc">
+  <title id="title">Foldwater UI — a material study in lacquer, pulp and ink</title>
+  <desc id="desc">A vermilion lacquer fold opens above engraved mint ripples. Brass guide marks, a two-ink petal study, and paper-grain details sit on a deep green workshop plate.</desc>
+  <defs>
+    <radialGradient id="ground" cx=".72" cy=".29" r=".75"><stop stop-color="#365754"/><stop offset=".66" stop-color="#1c332e"/><stop offset="1" stop-color="#101e1b"/></radialGradient>
+    <linearGradient id="stock" x2=".8" y2="1"><stop stop-color="#e7d7ae"/><stop offset=".49" stop-color="#cbac79"/><stop offset="1" stop-color="#977654"/></linearGradient>
+    <linearGradient id="lacquer" x2=".8" y2=".9"><stop stop-color="#ed9a66"/><stop offset=".2" stop-color="#b74c37"/><stop offset=".34" stop-color="#6c252c"/><stop offset=".62" stop-color="#c5543c"/><stop offset="1" stop-color="#7a2a34"/></linearGradient>
+    <linearGradient id="inside" x2=".77" y2="1"><stop stop-color="#f1af7e"/><stop offset=".27" stop-color="#c56847"/><stop offset=".51" stop-color="#883238"/><stop offset="1" stop-color="#522339"/></linearGradient>
+    <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#f4d99e"/><stop offset=".48" stop-color="#6c7772"/><stop offset="1" stop-color="#263735"/></linearGradient>
+    <pattern id="paper" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M1 2l8-1M0 4l6 2m2 2 3-1" fill="none" stroke="#734f3e" stroke-opacity=".32" stroke-width=".65"/></pattern>
+    <pattern id="engraving" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 7 0" fill="none" stroke="#c4d5ad" stroke-opacity=".11" stroke-width=".65"/></pattern>
+    <filter id="shadow" x="-35%" y="-55%" width="170%" height="230%"><feDropShadow dx="0" dy="19" stdDeviation="12" flood-color="#102225" flood-opacity=".94"/></filter>
+    <clipPath id="window"><rect x="546" y="66" width="522" height="364" rx="26"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="1118" height="508" rx="31" fill="url(#ground)" stroke="#a3a981" stroke-opacity=".82" stroke-width="2"/>
+  <rect x="13" y="13" width="1094" height="484" rx="25" fill="url(#engraving)" stroke="#9cac86" stroke-opacity=".24"/>
+  <path d="M40 69V41h43m997 28V41h-43M40 441v28h43m997-28v28h-43" fill="none" stroke="#e2c992" stroke-opacity=".8" stroke-width="1.4"/>
+  <g fill="#f9ecc9" font-family="Georgia,'Times New Roman',serif">
+    <text x="66" y="185" font-size="85" letter-spacing="-4">Foldwater</text>
+    <text x="65" y="261" font-size="85" letter-spacing="-5">UI</text>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#dbe8d2">
+    <text x="72" y="103" font-size="15" letter-spacing="4">FOLDWATER STUDIO / 01–08</text>
+    <text x="72" y="323" font-size="26">Tools for the paper workshop.</text>
+    <text x="72" y="360" font-size="18" fill="#c2d6c0">Lacquer folds. Ink meets paper. Water follows.</text>
+    <text x="72" y="424" font-size="14" letter-spacing="2" fill="#f6d69b">8 WEB COMPONENTS  /  NO RUNTIME DEPS</text>
+  </g>
+  <g clip-path="url(#window)">
+    <rect x="546" y="66" width="522" height="364" fill="#173c3b"/>
+    <rect x="546" y="66" width="522" height="364" fill="url(#engraving)"/>
+    <g fill="none" stroke="#afe1cf" stroke-opacity=".54" stroke-width="1.4">
+      <ellipse cx="803" cy="312" rx="58" ry="12"/><ellipse cx="803" cy="312" rx="86" ry="19"/><ellipse cx="803" cy="312" rx="115" ry="26"/><ellipse cx="803" cy="312" rx="145" ry="34"/><ellipse cx="803" cy="312" rx="177" ry="41"/><ellipse cx="803" cy="312" rx="214" ry="48"/><ellipse cx="803" cy="312" rx="244" ry="54" stroke-opacity=".3"/>
+    </g>
+    <g filter="url(#shadow)" stroke="url(#rim)" stroke-width="1.1">
+      <path d="M805 248 595 170l69-44 142 53 138-53 70 44-209 78Z" fill="url(#lacquer)"/>
+      <path d="M805 248 595 170l74 118 136-21Z" fill="url(#inside)"/>
+      <path d="M805 248 1014 170l-72 118-137-21Z" fill="url(#lacquer)"/>
+      <path d="M805 179v89m-194-87 188 70-124 32m322-102-186 70 125 32" stroke="#f4bc88" fill="none" stroke-opacity=".73"/>
+      <path d="M605 183l66 103 133-21-4-16zm397 0-65 103-129-21 3-16z" fill="url(#engraving)" stroke="none"/>
+    </g>
+    <g transform="rotate(-8 950 358)">
+      <path d="M904 303h94l5 106h-105z" fill="url(#stock)" stroke="#f2ce9d"/>
+      <path d="M904 303h94l5 106h-105z" fill="url(#paper)"/>
+      <path d="M949 320q20 17 4 33 21-12 34 5-15 17-33 7 7 21-6 29-14-15-8-31-15 11-30-6 14-15 32-7-5-18 7-30" fill="#446c6a"/>
+      <path d="M953 321q20 17 4 33 21-12 34 5-15 17-33 7 7 21-6 29-14-15-8-31-15 11-30-6 14-15 32-7-5-18 7-30" fill="#ae4a40" fill-opacity=".88"/>
+      <circle cx="951" cy="359" r="4.5" fill="#fed58b"/>
+    </g>
+    <path d="M566 109V90h31m450 19V90h-31M566 389v19h31m450-19v19h-31" fill="none" stroke="#e9d7a4" stroke-opacity=".66"/>
+  </g>
+  <rect x="546" y="66" width="522" height="364" rx="26" fill="none" stroke="url(#rim)" stroke-width="1.8"/>
+</svg>
