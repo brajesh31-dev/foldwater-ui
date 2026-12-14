@@ -26,7 +26,7 @@ try{
   const binary=process.env.CHROME_PATH??['/usr/bin/google-chrome','/usr/bin/chromium'].find(existsSync);
   browser=await chromium.launch({headless:true,...(binary?{executablePath:binary}:{}),args:['--no-sandbox']});
   const origin='http://127.0.0.1:'+server.address().port;
-  const tags=['foldwater-crease-release','foldwater-ripple-trim','foldwater-wick-gate'];
+  const tags=['foldwater-crease-release','foldwater-ripple-trim','foldwater-wick-gate','foldwater-deckle-width','foldwater-register-press','foldwater-size-bath','foldwater-ferrule-wind','foldwater-glaze-selector'];
   for(const setting of [{width:1000,height:850,reducedMotion:'no-preference'},{width:390,height:840,reducedMotion:'reduce',hasTouch:true}]){
     const page=await browser.newPage({viewport:{width:setting.width,height:setting.height},reducedMotion:setting.reducedMotion,hasTouch:Boolean(setting.hasTouch)});
     const problems=[]; page.on('pageerror',e=>problems.push(String(e))); page.on('response',r=>{if(r.status()>=400)problems.push(r.status()+' '+r.url());});
@@ -66,6 +66,48 @@ try{
     const events=await page.evaluate(()=>window.__events);
     assert.deepEqual(events[0],['foldwater-crease-release',{value:100}]);
     assert.deepEqual(events.slice(-2),[['foldwater-ripple-trim',{value:1}],['foldwater-wick-gate',{open:true}]]);
+    const deckle=page.locator('foldwater-deckle-width');
+    const deckleRange=deckle.getByRole('slider',{name:'Paper deckle width'});
+    await deckleRange.focus();await deckleRange.press('End');
+    assert.equal(await deckleRange.getAttribute('aria-valuetext'),'90 millimeters');
+    assert.equal(await deckle.evaluate(e=>e.value),90);
+    const register=page.locator('foldwater-register-press');
+    const x=register.getByRole('slider',{name:'Horizontal offset'});
+    const y=register.getByRole('slider',{name:'Vertical offset'});
+    await x.focus();await x.press('End');await y.focus();await y.press('Home');
+    assert.deepEqual(await register.evaluate(e=>e.value),{x:12,y:-12});
+    const align=register.getByRole('button',{name:'Align both plates'});
+    await align.focus();await align.press('Enter');
+    assert.equal(await register.locator('section').getAttribute('data-aligned'),'');
+    assert.deepEqual(await register.evaluate(e=>e.value),{x:0,y:0});
+    const size=page.locator('foldwater-size-bath');
+    const concentration=size.getByRole('combobox',{name:'Sizing concentration'});
+    await concentration.focus();await concentration.press('End');await concentration.press('Enter');
+    assert.equal(await size.evaluate(e=>e.value),'rich');
+    assert.equal(await size.locator('section').evaluate(e=>e.style.getPropertyValue('--ratio')),'1');
+    const spindle=page.locator('foldwater-ferrule-wind');
+    const unroll=spindle.getByRole('button',{name:'Unwind one turn'});
+    const wind=spindle.getByRole('button',{name:'Wind one turn',exact:true});
+    assert.equal(await unroll.getAttribute('aria-disabled'),'true');
+    await wind.focus();await wind.press('Enter');await wind.press('Space');
+    assert.equal(await spindle.locator('.wind[data-set]').count(),2);
+    await unroll.focus();await unroll.press('Enter');
+    assert.equal(await spindle.locator('.wind[data-set]').count(),1);
+    const glaze=page.locator('foldwater-glaze-selector');
+    await glaze.getByRole('radio',{name:'jade'}).focus();await page.keyboard.press('ArrowRight');
+    assert(await glaze.getByRole('radio',{name:'ink',exact:true}).isChecked());
+    assert.equal(await glaze.evaluate(e=>e.value),'ink');
+    const motionTargets=[[deckle,'.jaw'],[register,'.shift'],[size,'.film'],[spindle,'.guide'],[glaze,'.specular']];
+    for(const [control,selector] of motionTargets){
+      const transition=await control.locator(selector).evaluate(e=>getComputedStyle(e).transitionDuration);
+      assert.equal(transition==='0s',setting.reducedMotion==='reduce');
+    }
+    const added=await page.evaluate(()=>window.__events);
+    assert(added.some(([tag,d])=>tag==='foldwater-deckle-width'&&d.value===90));
+    assert(added.some(([tag,d])=>tag==='foldwater-register-press'&&d.x===0&&d.y===0));
+    assert(added.some(([tag,d])=>tag==='foldwater-size-bath'&&d.value==='rich'));
+    assert(added.some(([tag,d])=>tag==='foldwater-ferrule-wind'&&d.value===2));
+    assert(added.some(([tag,d])=>tag==='foldwater-glaze-selector'&&d.value==='ink'));
     for(const tag of tags){
       const prefix=tag.replace('foldwater-','');
       assert.equal((await page.goto(origin+'/'+prefix+'/')).status(),200);
@@ -74,7 +116,7 @@ try{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
     assert.deepEqual(problems,[]);
-    console.log('Browser gallery + three isolated routes passed at '+setting.width+' px ('+setting.reducedMotion+'); keyboard, pointer, authored transforms and event parity checked');
+    console.log('Browser gallery + eight isolated routes passed at '+setting.width+' px ('+setting.reducedMotion+'); keyboard, pointer, authored transforms and event parity checked');
     await page.close();
   }
 }finally{await browser?.close(); server.close();}
