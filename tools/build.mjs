@@ -1,5 +1,5 @@
 import { copyFile, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
-const dirs=['crease-release','ripple-trim','wick-gate'];
+const dirs=['crease-release','ripple-trim','wick-gate','deckle-width','register-press','size-bath','ferrule-wind','glaze-selector'];
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist');
 for(const file of ['index.html','gallery.css','foldwater-ui.js','LICENSE','llm.txt','llms.txt','ACCESSIBILITY.md','README.md','RELEASE.md','SECURITY.md','CHANGELOG.md'])await copyFile(file,'dist/'+file);
