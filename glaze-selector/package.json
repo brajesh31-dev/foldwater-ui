@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-glaze-selector",
+  "version": "1.0.0",
+  "description": "Choose vermilion, copper, jade or ink; smooth pigment changes follow a traversing specular band.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "glaze-selector"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/glaze-selector/",
+  "exports": {
+    ".": "./glaze-selector.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "glaze-selector.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
