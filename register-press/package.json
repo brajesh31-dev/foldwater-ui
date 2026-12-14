@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-register-press",
+  "version": "1.0.0",
+  "description": "Move two ink plates along separate axes, then lock them into register.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "register-press"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/register-press/",
+  "exports": {
+    ".": "./register-press.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "register-press.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
