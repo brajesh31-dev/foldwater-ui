@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-ferrule-wind",
+  "version": "1.0.0",
+  "description": "Wind or unwind the spindle one turn at a time and see new thread wrap and travel along it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "ferrule-wind"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/ferrule-wind/",
+  "exports": {
+    ".": "./ferrule-wind.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "ferrule-wind.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
