@@ -79,6 +79,29 @@ try{
     const align=register.getByRole('button',{name:'Align both plates'});
     await align.focus();await align.press('Enter');
     assert.equal(await register.locator('section').getAttribute('data-aligned'),'');
+    if(setting.reducedMotion==='reduce'){
+      assert.equal(await register.locator('section').getAttribute('data-phase'),'locked');
+      assert.equal(await register.evaluate(e=>e.shadowRoot.querySelector('svg').getAnimations({subtree:true}).length),0);
+    }else{
+      assert.equal(await register.locator('section').getAttribute('data-phase'),'pressing');
+      const profile=await register.evaluate(e=>{
+        const svg=e.shadowRoot.querySelector('svg');
+        const car=svg.querySelector('.carriage'),ram=svg.querySelector('.handle'),spark=svg.querySelector('.stroke');
+        const effects=svg.getAnimations({subtree:true}).filter(a=>a.animationName);
+        const sample=t=>{
+          for(const fx of effects){fx.pause();fx.currentTime=t;}
+          return [getComputedStyle(car).transform,getComputedStyle(ram).transform,Number(getComputedStyle(spark).opacity)];
+        };
+        return [sample(130),sample(450),sample(620),effects.map(a=>a.animationName)];
+      });
+      assert.notEqual(profile[0][1],profile[1][1]);
+      assert.notEqual(profile[0][0],profile[1][0]);
+      assert.notEqual(profile[1][0],profile[2][0]);
+      assert(profile[1][2]>.8&&profile[0][2]===0);
+      assert(profile[3].includes('cast'));
+      await page.waitForFunction(()=>document.querySelector('foldwater-register-press').shadowRoot.querySelector('section').dataset.phase==='locked');
+    }
+    assert.equal(await register.locator('.status').textContent(),'Ink registered');
     assert.deepEqual(await register.evaluate(e=>e.value),{x:0,y:0});
     const size=page.locator('foldwater-size-bath');
     const concentration=size.getByRole('combobox',{name:'Sizing concentration'});
@@ -91,8 +114,32 @@ try{
     assert.equal(await unroll.getAttribute('aria-disabled'),'true');
     await wind.focus();await wind.press('Enter');await wind.press('Space');
     assert.equal(await spindle.locator('.wind[data-set]').count(),2);
+    if(setting.reducedMotion==='reduce'){
+      assert.equal(await spindle.locator('section').getAttribute('data-phase'),null);
+      assert.equal(await spindle.evaluate(e=>e.shadowRoot.querySelector('svg').getAnimations({subtree:true}).length),0);
+    }else{
+      assert.equal(await spindle.locator('section').getAttribute('data-phase'),'engaging');
+      const response=await spindle.evaluate(e=>{
+        const svg=e.shadowRoot.querySelector('svg');
+        const tooth=svg.querySelector('.ratchet'),thread=svg.querySelector('.wind[data-active]');
+        const effects=svg.getAnimations({subtree:true}).filter(a=>a.animationName);
+        const sample=t=>{
+          for(const fx of effects){fx.pause();fx.currentTime=t;}
+          return [getComputedStyle(tooth).transform,Number.parseFloat(getComputedStyle(thread).strokeDashoffset)];
+        };
+        return [sample(100),sample(375),sample(630),effects.map(a=>a.animationName)];
+      });
+      assert.notEqual(response[0][0],response[1][0]);
+      assert.notEqual(response[1][0],response[2][0]);
+      assert(response[0][1]>60&&response[2][1]<1);
+      assert(response[3].includes('pawl')&&response[3].includes('wrap'));
+    }
     await unroll.focus();await unroll.press('Enter');
     assert.equal(await spindle.locator('.wind[data-set]').count(),1);
+    if(setting.reducedMotion!=='reduce'){
+      assert.equal(await spindle.locator('section').getAttribute('data-direction'),'unwind');
+      await page.waitForFunction(()=>!document.querySelector('foldwater-ferrule-wind').shadowRoot.querySelector('section').hasAttribute('data-phase'));
+    }
     const glaze=page.locator('foldwater-glaze-selector');
     await glaze.getByRole('radio',{name:'jade'}).focus();await page.keyboard.press('ArrowRight');
     assert(await glaze.getByRole('radio',{name:'ink',exact:true}).isChecked());
