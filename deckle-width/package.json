@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-deckle-width",
+  "version": "1.0.0",
+  "description": "Adjust the exposed pulp width between 12 and 90 mm; a serrated screen jaw drags wet fibers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "deckle-width"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/deckle-width/",
+  "exports": {
+    ".": "./deckle-width.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "deckle-width.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
