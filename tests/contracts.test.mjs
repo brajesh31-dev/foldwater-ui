@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {test} from 'node:test';
 const read=p=>readFileSync(p,'utf8');
-const slugs=['crease-release','ripple-trim','wick-gate'];
+const slugs=['crease-release','ripple-trim','wick-gate','deckle-width','register-press','size-bath','ferrule-wind','glaze-selector'];
 const pkg=JSON.parse(read('package.json'));
 test('repository has only top-level component sources',()=>{
   assert(!existsSync('src'));assert.equal(read('llms.txt'),read('llm.txt'));
