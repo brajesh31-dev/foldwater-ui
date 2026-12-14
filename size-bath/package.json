@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/foldwater-ui-size-bath",
+  "version": "1.0.0",
+  "description": "Pick a paper sizing concentration; amber wash changes height, reflection and apparent pore coverage.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foldwater-ui.git",
+    "directory": "size-bath"
+  },
+  "homepage": "https://brajesh31-dev.github.io/foldwater-ui/size-bath/",
+  "exports": {
+    ".": "./size-bath.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "size-bath.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
