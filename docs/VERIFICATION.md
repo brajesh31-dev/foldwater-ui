@@ -25,3 +25,8 @@ Set `CHROME_PATH` to a known working executable when necessary. A bare Chromium 
 A repository open issue/PR and dependency/security review is a separate release step. Audit counts change with dependency and advisory state. Do not assume a blank release page, local clean dependency report or closed PR proves the work is done.
 
 Chromium automation is not exhaustive coverage for Safari, Firefox, assistive technologies, every input method, high zoom or all combinations of preferences. Provide a reproduction through an isolated control when reporting a gap.
+
+
+## Additional maintenance evidence
+
+CI verifies the built gallery plus standalone demos and real registration tray. The fixture checks native adjustment and true radio change, then a silent restore at desktop and reduced-motion mobile width. Pages validation compares source marker and representative visual, guide, module and demo bytes. CodeQL, redacted history scan and tracked-file malware checks supplement native GitHub alerts. Stable release evidence is the original v1.0.0 tag, digest-matched assets and authenticated scoped installs from the tagged workflow, not a new publish.
