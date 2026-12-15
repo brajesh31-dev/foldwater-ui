@@ -1,7 +1,7 @@
-# Security
+# Security policy
 
-Use GitHub private vulnerability reporting when enabled in the [Security tab](https://github.com/brajesh31-dev/foldwater-ui/security). If private reporting is unavailable, ask the maintainer for a disclosure channel without publishing sensitive technical details. Do not include secrets, credentials, private package authorization, personal data, or exploit material in a public issue. As much as safely possible, include the affected release or SHA, the component and environment, observable impact and a defensive reproduction summary.
+Use [private vulnerability reporting](https://github.com/brajesh31-dev/foldwater-ui/security/advisories/new) when enabled or a private contact explicitly listed by the maintainer. Do not post credential values or exploitable details in public issues. Rotate exposed secrets independently of removing them from the repository.
 
-Published components run client-side and request no permissions, credentials, application networking, or external visual assets. Their labels and motion model local UI state only. The individual package manifests declare no production dependencies. Test/build plumbing is verified separately and covered by dependency maintenance.
+Report the exact tag, module or page, browser, security impact and a small redacted description. The components have no runtime dependencies or external method of controlling equipment. Composed events are local UI information available to a host, not an authentication decision.
 
-Before release, check Dependabot, open PRs, registry integrity and the exact deployment commit as described in [the release checklist](RELEASE.md). Never rotate published bytes by changing an existing tag.
+Verify exact CodeQL and redacted history secret and tracked-tree malware jobs alongside the corresponding native alert panels, including Dependabot. A green result is scoped to the candidate. Keep deployment and package permissions minimal and verify artifacts independently. See [Dependency policy](docs/DEPENDENCY_POLICY.md) and [Release](RELEASE.md).
