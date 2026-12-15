@@ -1,0 +1,27 @@
+name: Documentation report
+description: Report a broken link or incomplete guidance
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional settings; do not post confidential art or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Which page and heading?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "What did you try?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What would make the guidance accurate?"
+    validations:
+      required: true
