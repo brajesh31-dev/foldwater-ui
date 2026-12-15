@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a distinct browser UI use
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional settings; do not post confidential art or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Who needs this and why?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "Which existing instrument is closest?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What works with keyboard and reduced motion?"
+    validations:
+      required: true
