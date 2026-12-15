@@ -34,3 +34,8 @@ press.addEventListener('foldwater-input', ({ detail }) => {
 Foldwater is not a form-associated custom-element library. Shadow controls do not automatically contribute values to an enclosing form's `FormData`, nor do they automatically inherit a form reset from the host. If you need form serialization, mirror the documented state into a named hidden input, sync it once after upgrade and again on each user event, and model resets explicitly. Validate the resulting data on the server when appropriate. Using a real <code>&lt;label&gt;</code> for your own form fields remains your responsibility.
 
 Do not rely on color to communicate completion or block app logic until a decorative sequence ends. The component updates its public properties first; a reduced-motion user sees the same outcome without the waiting period.
+
+
+## Host fixture and silent restoration
+
+The [registration tray](../examples/registration-tray/index.html) imports only Register Press and Glaze Selector, reads their settled values, and updates a local readout on the documented events. It restores the starting press and glaze values by assignment, not by pretending to press a button. If you plan to submit values, mirror validated settings into named fields, ensure an accessible update, and handle the host form's reset. The components are not form-associated and their local event does not imply a backend transaction. See [Privacy](../PRIVACY.md).
