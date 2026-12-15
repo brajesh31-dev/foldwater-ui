@@ -25,3 +25,5 @@ test('gallery imports and links every standalone control',()=>{
     assert.equal(pkg.exports['./'+slug],'./'+slug+'/'+slug+'.js');
   }
 });
+
+import './docs.test.mjs';
