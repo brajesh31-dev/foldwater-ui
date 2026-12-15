@@ -1,0 +1,27 @@
+name: Accessibility report
+description: Report a focus, input, motion or announcement barrier
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional settings; do not post confidential art or credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Name the route, browser and assistive technology."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "Describe steps and motion, zoom or color settings."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected outcome
+      description: "What could you not operate or read?"
+    validations:
+      required: true
