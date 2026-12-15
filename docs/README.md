@@ -1,14 +1,13 @@
 # Foldwater documentation
 
-| Start here | What it covers |
+| Task | Guide |
 | --- | --- |
-| [Installation](INSTALLATION.md) | Live demos, source previews, local tarballs, optional umbrella and separate registries |
-| [Component API](COMPONENT-API.md) | All eight public properties, initial attributes, defaults and exact event payloads |
-| [Integration](INTEGRATION.md) | App state, custom event wiring, form boundaries and client-side registration |
-| [Architecture](ARCHITECTURE.md) | Folder boundaries, Shadow DOM, rendering, build and package isolation |
-| [Motion](MOTION.md) | Lead, contact, follow-through and reduced-motion behavior |
-| [Verification](VERIFICATION.md) | Reproducible checks, browser coverage and evidence limits |
+| Explore all eight original controls | [Quickstart](../QUICKSTART.md) |
+| Embed leaf, umbrella or browser archive | [Installation](INSTALLATION.md), [Integration](INTEGRATION.md), [API](COMPONENT-API.md) |
+| Try a working host | [Registration tray](../examples/registration-tray/index.html) |
+| Follow original response and layer design | [Architecture](ARCHITECTURE.md), [Motion](MOTION.md), [Asset pipeline](ASSET_PIPELINE.md) |
+| Test keyboard, touch or reduced motion | [Accessibility](../ACCESSIBILITY.md), [Compatibility](../COMPATIBILITY.md), [Verification](VERIFICATION.md) |
+| Diagnose or propose a change | [Troubleshooting](TROUBLESHOOTING.md), [Support](../SUPPORT.md), [Contributing](../CONTRIBUTING.md) |
+| Verify or release | [Dependency policy](DEPENDENCY_POLICY.md), [Release](../RELEASE.md), [Project checklist](PROJECT-CHECKLIST.md) |
 
-For contributor policy and release sequencing see [CONTRIBUTING](../CONTRIBUTING.md) and [RELEASE](../RELEASE.md). For supported interactions, reporting issues or private disclosure, use [ACCESSIBILITY](../ACCESSIBILITY.md), [SUPPORT](../SUPPORT.md) and [SECURITY](../SECURITY.md).
-
-Technical guides are browsable on GitHub beside the source. The Pages build is a gallery and component-demo surface, not a Markdown documentation site.
+The original artworks and SVG states are separate from input values. Use real native control semantics for host state, not a pose, reflection, or animation timer.
