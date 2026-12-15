@@ -14,11 +14,19 @@ A lacquer hinge opens before its reflection follows. An ink press gives at conta
 | :---: | :---: | :---: | :---: |
 | **8 live control demos** | **8 individual + 1 umbrella** | **Keyboard, pointer and touch** | **Original inline SVG** |
 
-> **Release status:** The GitHub Pages gallery is a live development preview. GitHub Release, GitHub Packages and public npm publication are separate steps and are not yet marked complete. Package commands below show the package names configured in the manifests, not proof of registry availability.
+**Release status:** The current Pages gallery is a live preview. The original [v1.0.0 GitHub Release](https://github.com/brajesh31-dev/foldwater-ui/releases/tag/v1.0.0) carries nine tarballs, one browser ZIP, and checksums. GitHub Packages was verified with authenticated installs by the original release workflow; public npm is separate.
+
+## Contents
+
+- [🎛️ Component collection](#component-collection)
+- [🎞️ The choreography](#the-choreography)
+- [⚡ Quick start](#quick-start)
+- [📦 Distribution](#distribution)
+- [📚 Technical docs](#technical-docs)
 
 ## Component collection
 
-| Component | Native element | What to try | Individual package command, once published |
+| Component | Native element | What to try | Independent GitHub Package command |
 | --- | --- | --- | --- |
 | [Crease Release](https://brajesh31-dev.github.io/foldwater-ui/crease-release/) · [API](crease-release/README.md) | `<foldwater-crease-release>` | Slide from 0 to 100. The lacquer hinge opens first; ten reflected rings follow at staggered intervals. | `npm install @brajesh31-dev/foldwater-ui-crease-release` |
 | [Ripple Trim](https://brajesh31-dev.github.io/foldwater-ui/ripple-trim/) · [API](ripple-trim/README.md) | `<foldwater-ripple-trim>` | Pick a bank. The flow skews, the guide slides, and a wake propagates from the new position. | `npm install @brajesh31-dev/foldwater-ui-ripple-trim` |
@@ -38,6 +46,8 @@ A lacquer hinge opens before its reflection follows. An ink press gives at conta
 [Try Register Press](https://brajesh31-dev.github.io/foldwater-ui/register-press/) for a clear lead/contact/rebound sequence. [Try Ferrule Wind](https://brajesh31-dev.github.io/foldwater-ui/ferrule-wind/) for a coupled reaction: each successful turn updates the thread count, winding lines, guide and ratchet. Reduced motion presents the same usable end states without animation. The [motion guide](docs/MOTION.md) explains what leads and what follows in all eight pieces.
 
 ## Quick start
+
+Use the [workshop walkthrough](QUICKSTART.md) for a native-input tour of the eight original controls.
 
 ### Try one from Pages
 
@@ -84,8 +94,8 @@ Read [API and event details](docs/COMPONENT-API.md) and [framework/SSR integrati
 | --- | --- |
 | [GitHub Pages](https://brajesh31-dev.github.io/foldwater-ui/) | Live gallery and standalone demos, not a pinned release |
 | Reviewed source / local tarball | Supported today with `npm pack` and an offline local install |
-| [GitHub Releases](https://github.com/brajesh31-dev/foldwater-ui/releases) | First stable release pending |
-| GitHub Packages | Publishing workflow is present; package publication is pending verification |
+| [GitHub Releases](https://github.com/brajesh31-dev/foldwater-ui/releases) | v1.0.0: nine library tarballs, browser ZIP and SHA-256 manifest |
+| GitHub Packages | v1.0.0 authenticated installs verified in the tagged release workflow |
 | Public npm registry | Not published; independent from GitHub Packages |
 
 Each package has one entry point and one control. The optional umbrella `@brajesh31-dev/foldwater-ui` registers all eight, and it also exposes scoped subpaths when you already depend on it. See [installation](docs/INSTALLATION.md) for local packs, scope configuration, and how to check a registry separately.
