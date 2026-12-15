@@ -16,3 +16,18 @@ There is deliberately no top-level `src/` indirection. The files served by a com
 Within one control, native input is translated to public JavaScript state first. CSS/SVG consume the state to animate positions, occlusion and material effects independently; native focus and accessibility labels remain available. Register Press and Ferrule Wind stage mechanical sequences and clear their pending callbacks when disconnected. For a repeated action, the latest state wins; semantics do not depend on which visual frames were displayed.
 
 Build output contains gallery and standalone demo pages plus `version.json` with package version and, when provided, a verified-format commit SHA. It does not include the full Markdown docs or QA artwork. Packages contain only selected licensed runtime bytes and README, leaving demos, tests, tools and dev dependencies behind. GitHub Pages, a local tarball, GitHub Packages and npm have independent verification boundaries.
+
+
+## Follow state to its end pose and host result
+
+```mermaid
+flowchart LR
+  N[Native input] --> S[Normalized local value]
+  S --> O[Semantic output]
+  S --> M[Original layers stage and settle]
+  N --> E[Effective user event]
+  E --> H[Embedding host]
+  H -->|silent hydration| S
+```
+
+A native press result and animation are independent; the host receives the same value in normal or reduced motion. The [registration tray](../examples/registration-tray/index.html) uses two isolated modules, reads accepted state and applies a silent reset. The source build stages docs and examples alongside live routes, while runtime packs remain small and independently registered. Versioned browser archives and GitHub Packages are separate from that Pages build.
