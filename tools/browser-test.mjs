@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
-const type={'.js':'text/javascript','.css':'text/css','.html':'text/html','.txt':'text/plain','.json':'application/json'};
+const type={'.js':'text/javascript','.css':'text/css','.html':'text/html','.txt':'text/plain','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const dist=resolve('dist');
 const server=createServer(async(req,res)=>{
   try{
@@ -162,6 +162,19 @@ try{
       assert.deepEqual(await page.evaluate(names=>names.filter(n=>Boolean(customElements.get(n))),tags),[tag]);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
+    assert.equal((await page.goto(origin+'/examples/registration-tray/')).status(),200);
+    assert.equal(await page.locator('#values').textContent(),'Press: -3, 4 mm; glaze: jade.');
+    const trayPress=page.locator('foldwater-register-press');
+    await trayPress.getByRole('slider',{name:'Horizontal offset'}).press('End');
+    assert.equal(await page.locator('#values').textContent(),'Press: 12, 4 mm; glaze: jade.');
+    assert.equal(await page.locator('#log').textContent(),'Native press setting changed.');
+    const trayGlaze=page.locator('foldwater-glaze-selector');
+    await trayGlaze.getByRole('radio',{name:'jade'}).focus();await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#values').textContent(),'Press: 12, 4 mm; glaze: ink.');
+    await page.getByRole('button',{name:'Restore workshop settings'}).click();
+    assert.equal(await page.locator('#values').textContent(),'Press: -3, 4 mm; glaze: jade.');
+    assert.equal(await page.locator('#log').textContent(),'Workshop settings restored.');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(problems,[]);
     console.log('Browser gallery + eight isolated routes passed at '+setting.width+' px ('+setting.reducedMotion+'); keyboard, pointer, authored transforms and event parity checked');
     await page.close();
