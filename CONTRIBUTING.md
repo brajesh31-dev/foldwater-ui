@@ -1,9 +1,17 @@
-# Contributing to Foldwater
+# Contributing to Foldwater UI
 
-1. Start from the default branch and reproduce the change through the smallest [standalone demo](README.md#component-collection).
-2. Keep each control independently installable. Do not add shared runtime requirements, assets from third parties, or a build dependency unless the tradeoff is documented and approved.
-3. Preserve documented property names, bounds, event payloads, keyboard paths, focus cues and reduced-motion results. For a visual change describe the lead state, follow-through and settled state; include real screenshots or recordings when practical.
-4. Commit **one file per commit**. Run the [verification sequence](docs/VERIFICATION.md), including offline package isolation and browser checks. Make sure your changed standalone module is tested in its intended route and that the umbrella still loads.
-5. In the PR, explain the outcome, affected components, any compatibility risk, and check evidence. Prefer a verified equivalent fix to a blind dependency merge or a superficial close. Do not edit historical release tags or publish while checks are open.
+Start with [Architecture](docs/ARCHITECTURE.md), [Motion](docs/MOTION.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Reproduce an issue in the original standalone route before making a change. Each leaf has a separate state model, illustrated part hierarchy and intentional native interaction. Avoid a shared runtime dependency just to imitate an effect in another component.
 
-Original artwork, code and written examples follow the repo's [MIT license](LICENSE). Keep notices intact. For issue and security routing see [support](SUPPORT.md) and [security](SECURITY.md).
+## Verify the right kind of change
+
+| Area | What reviewers need |
+| --- | --- |
+| Mechanical response | Mid-stroke and end-state evidence, unchanged public values, and correct reduced-motion behavior |
+| Native controls | Input keys, touch/pointer path, normalized value, and actual event |
+| Host integration | Isolated registrations and silent setters, no false transaction acknowledgement |
+| Art/docs | Authored or properly licensed source, valid relative links, staging checks |
+| Packages/security | Exact browser and offline tests, unchanged previous release tag, no leaked credentials |
+
+Use the [verification run](docs/VERIFICATION.md) on a clean checkout, then repeat relevant checks after changes. Press alignment and ferrule winding have distinct lead/contact/recoil phases; don't collapse them into simple fades. Use one file per meaningful commit but finish all documents and tests for a change. State untested paths explicitly.
+
+For ordinary defects use [Support](SUPPORT.md). For vulnerabilities use [Security](SECURITY.md) privately. Keep attribution, package paths, and previously released versions intact. Local build success is not a license to publish; follow the [release gates](RELEASE.md).
