@@ -6,3 +6,8 @@
 4. Create a new stable GitHub release on that verified SHA without reusing historical tags.
 5. Dispatch the GitHub Package workflow with the release tag. It checks release state, the exact built version, and required CI/Pages on that SHA, then publishes and verifies each independent package.
 6. Public npm (npmjs.com) requires separate authorized publishing setup; do not infer it from a GitHub Packages success. Verify all package names individually after publication.
+
+
+## Stable release and maintenance
+
+The existing v1.0.0 archive set contains nine tarballs, one browser ZIP and SHA256SUMS. The original tagged workflow verified authenticated GitHub Packages installs. Keep its tag and published package bytes unchanged for maintenance. Require exact CI, Pages, CodeQL, secret and malware runs and native alert review before an authorized future publish. Require only main after preserving unique work. Do not dispatch publishing just to test a Pages update. Public npm remains owner-managed.
