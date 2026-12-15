@@ -86,7 +86,7 @@ Open [the gallery](http://127.0.0.1:8000/) or an isolated component folder. Do n
 <output id="position"></output>
 ~~~
 
-Read [API and event details](docs/COMPONENT-API.md) and [framework/SSR integration](docs/INTEGRATION.md) before embedding. Foldwater effects visualize local component state; an ink flash or winding counter does not verify the outcome of a real transaction.
+Try the [interactive registration tray](examples/registration-tray/index.html) to see the two local values and a silent restore. Read [API and event details](docs/COMPONENT-API.md) and [framework/SSR integration](docs/INTEGRATION.md) before embedding. Foldwater effects visualize local component state; an ink flash or winding counter does not verify the outcome of a real transaction.
 
 ## Distribution
 
@@ -115,3 +115,6 @@ npm run test:browser
 The browser check needs Chromium or Chrome. Set `CHROME_PATH` if the executable is not discoverable. Playwright is a test-only dependency. The [verification guide](docs/VERIFICATION.md) lists what each check actually proves.
 
 Original code and procedural artwork © 2026 [Brajesh Kumar](https://github.com/brajesh31-dev), [MIT](LICENSE).
+
+
+For reuse, see [Authors](AUTHORS.md), [Notice](NOTICE.md), [License](LICENSE), [Privacy](PRIVACY.md), [Compatibility](COMPATIBILITY.md), [Code of Conduct](CODE_OF_CONDUCT.md), and [Limitations](DISCLAIMER.md).
