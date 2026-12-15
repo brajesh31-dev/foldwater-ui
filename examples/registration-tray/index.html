@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldwater · Registration tray</title>
+<style>
+:root{color-scheme:dark;font:1rem/1.5 system-ui,sans-serif;background:#2c2327;color:#f7dfc3}
+main{margin:0 auto;max-width:60rem;padding:1rem}
+a{color:#ffd798}
+.rack{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.readout{padding:1rem;border:1px solid #a26d5b;background:#422e33;border-radius:.5rem}
+button{font:inherit;min-height:2.75rem}
+button:focus-visible{outline:3px solid #ffdfb0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html">Foldwater gallery</a> · <a href="../../docs/COMPONENT-API.md">Component API</a></p>
+<h1>Registration tray</h1>
+<p>Adjust the two press axes or choose a glaze. This host mirrors fictional workshop settings locally. Reset uses programmatic assignments without inventing a user gesture.</p>
+<section class="rack" aria-label="Press and glaze controls">
+<foldwater-register-press></foldwater-register-press>
+<foldwater-glaze-selector></foldwater-glaze-selector>
+</section>
+<section class="readout" aria-label="Local settings">
+<h2>Current settings</h2>
+<p id="values"></p>
+<p id="log" role="status">No native adjustments yet.</p>
+<button id="reset" type="button">Restore workshop settings</button>
+</section>
+</main>
+<script type="module">
+import '../../register-press/register-press.js';
+import '../../glaze-selector/glaze-selector.js';
+const press=document.querySelector('foldwater-register-press');
+const glaze=document.querySelector('foldwater-glaze-selector');
+const values=document.querySelector('#values');
+const log=document.querySelector('#log');
+const original={position:press.value,glaze:glaze.value};
+const render=()=>{
+  const {x,y}=press.value;
+  values.textContent='Press: '+x+', '+y+' mm; glaze: '+glaze.value+'.';
+};
+press.addEventListener('foldwater-input',()=>{
+  render();
+  log.textContent='Native press setting changed.';
+});
+glaze.addEventListener('foldwater-change',()=>{
+  render();
+  log.textContent='Native glaze choice changed.';
+});
+document.querySelector('#reset').addEventListener('click',()=>{
+  press.value=original.position;
+  glaze.value=original.glaze;
+  render();
+  log.textContent='Workshop settings restored.';
+});
+render();
+</script>
+</body>
+</html>
