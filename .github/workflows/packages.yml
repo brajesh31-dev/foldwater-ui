@@ -47,7 +47,8 @@ jobs:
           sha=$(git rev-parse "refs/tags/$RELEASE_TAG^{}")
           [[ "$sha" == "$GITHUB_SHA" ]]
           [[ "$(node -p '"v"+require("./package.json").version')" == "$RELEASE_TAG" ]]
-          for workflow in verify.yml pages.yml; do
+          gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name' | diff -u <(printf 'main\n') -
+          for workflow in verify.yml pages.yml codeql.yml content-security.yml; do
             count=$(gh run list --workflow "$workflow" --branch main --commit "$sha" --status success --limit 1 --json databaseId --jq length)
             [[ "$count" == 1 ]]
           done
